@@ -1,0 +1,33 @@
+FillFirstStrategy Transcript
+This demonstrates that FillFirstStrategy checks coordinates
+in order: card 0 -> card 1 -> ..., row 0 -> row 1 -> ...,
+col 0 -> col 1 -> ...
+
+Running FillFirstStrategy...
+Expected: Strategy should find legal move at card 0, row 1, col 3
+But it must check all positions before that first.
+
+ranscript of method calls
+getCurrentHand()
+getRows()
+getCols()
+isLegal(0,0,0)
+isLegal(0,0,1)
+isLegal(0,0,2)
+isLegal(0,0,3)
+isLegal(0,0,4)
+isLegal(0,1,0)
+isLegal(0,1,1)
+isLegal(0,1,2)
+isLegal(0,1,3)
+
+Result
+Chosen move: Card 0 at position (1, 3)
+
+Analysis
+The transcript shows FillFirstStrategy:
+1. Gets current hand and board dimensions
+2. Iterates through cards in order (card 0 first)
+3. For each card, iterates through rows top to bottom
+4. For each row, iterates through columns left to right
+5. Stops at the first legal move found

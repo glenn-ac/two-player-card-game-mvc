@@ -1,0 +1,33 @@
+MaximizeRowScoreStrategy Transcript
+This demonstrates that MaximizeRowScoreStrategy:
+1. Visits rows from top to bottom
+2. Only plays in rows where opponent is winning or tied
+3. Chooses first card/position that gives a winning row-score
+
+Running MaximizeRowScoreStrategy...
+Expected: Strategy should play in row 1 (where RED is losing)
+and skip row 0 (where RED is already winning).
+
+Transcript of method calls
+getCurrentHand()
+getRows()
+getCols()
+getRowScore(RED:0)
+getRowScore(BLUE:0)
+getRowScore(RED:1)
+getRowScore(BLUE:1)
+isLegal(0,1,0)
+isLegal(0,1,1)
+isLegal(0,1,2)
+
+Result
+Chosen move: Card 0 at position (1, 2)
+
+Analysis
+The transcript shows MaximizeRowScoreStrategy:
+1. Gets current hand and board dimensions
+2. Checks row 0 scores: RED=3, BLUE=1 (RED winning, skip)
+3. Checks row 1 scores: RED=1, BLUE=2 (RED losing, try to win)
+4. Iterates through cards and positions for row 1
+5. Finds a move that makes RED's score > BLUE's score
+6. Stops immediately when winning move is found

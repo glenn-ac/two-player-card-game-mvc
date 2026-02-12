@@ -1,0 +1,10 @@
+Interface user-player: Used to allow player or AI to interact with the model.
+This interface will be flexible to user inputted moves and AI predetermined moves by later logistics.
+This interface can contain a method of makeMove() which asks the player to make a move. It will take in
+a user or AI input and configure the board for that move. Additionally, a setup() method is useful
+for users to see the board prior to moves. Allow them to understand what color they are, whether it is
+their turn to start or not, and give them a visual representation of the game prior to making their first move.
+2 methods, opponentMadeMove() and moveResult() can allow our user to see the boards result after their opponents move
+in addition to allowing them to see how the board changed after their move. Finally, a gameOver() method will
+allow for the user to see the final game state, who won, and the scoring of the game. This class will allow
+our user to connect to the controller and the model and communicate the moves they are making.
